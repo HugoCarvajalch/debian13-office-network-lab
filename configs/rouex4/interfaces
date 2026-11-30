@@ -1,0 +1,20 @@
+# /etc/network/interfaces — RouEx4 (router principal con salida a Internet)
+source /etc/network/interfaces.d/*
+
+# Loopback
+auto lo
+iface lo inet loopback
+
+# Red externa (NAT de VMware, DHCP)
+allow-hotplug ens32
+iface ens32 inet dhcp
+
+# Red interna VMnet4 (estática)
+auto ens33
+iface ens33 inet static
+        address 192.168.100.1
+        netmask 255.255.255.0
+
+# Rutas estáticas hacia las oficinas
+up ip route add 192.168.5.0/24 via 192.168.100.5
+up ip route add 192.168.6.0/24 via 192.168.100.6

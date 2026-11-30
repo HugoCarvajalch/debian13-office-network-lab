@@ -1,0 +1,22 @@
+# /etc/network/interfaces — RouEx6 (router de la Oficina 6)
+source /etc/network/interfaces.d/*
+
+# Loopback
+auto lo
+iface lo inet loopback
+
+# Red externa: VMnet4 hacia RouEx4 (estática)
+auto ens32
+iface ens32 inet static
+        address 192.168.100.6
+        netmask 255.255.255.0
+        gateway 192.168.100.1
+        dns-nameserver 8.8.8.8
+        dns-nameserver 8.8.4.4
+        dns-search mss.loc
+
+# Red interna: Oficina 6 (estática)
+auto ens33
+iface ens33 inet static
+        address 192.168.6.1
+        netmask 255.255.255.0
